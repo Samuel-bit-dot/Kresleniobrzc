@@ -9,7 +9,7 @@ namespace KresleniObrazcu.Tridy
 {
     public class Obdelnik : Obrazec
     {
-        public Obdelnik(double x, double y, double tloustkaCary, Brush vypln) : base(x, y, tloustkaCary, vypln)
+        public Obdelnik(double x, double y, double tloustkaCary, Brush vypln, int sirka, int vyska) : base(x, y, tloustkaCary, vypln, sirka, vyska)
         {
 
         }
@@ -17,8 +17,8 @@ namespace KresleniObrazcu.Tridy
         {
             Rectangle obdelnik = new Rectangle();
 
-            obdelnik.Width = 100;
-            obdelnik.Height = 80;
+            obdelnik.Width = Sirka;
+            obdelnik.Height = Vyska;
 
             obdelnik.Stroke = Brushes.Black;
             obdelnik.StrokeThickness = TloustkaCary;

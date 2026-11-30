@@ -34,7 +34,7 @@
 
             <ComboBox x:Name="cmbObrazec"
                       Width="130"
-                      SelectedIndex="0">
+                      SelectedIndex="0" SelectionChanged="cmbObrazec_SelectionChanged">
 
                 <ComboBoxItem Content="Obdélník"/>
                 <ComboBoxItem Content="Elipsa"/>
@@ -74,11 +74,16 @@
 
             </ComboBox>
 
+            <StackPanel Orientation="Horizontal" Margin="10,0">
+                <Label Content="Šířka:" x:Name="WidthTxt"/>
+                <TextBox Width="50" x:Name="WidthText" Text="100"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" x:Name="Height">
+                <Label Content="Výška:"/>
+                <TextBox Width="50" x:Name="HeightText" Text="100"/>
+            </StackPanel>
+
             <Button Content="Smazat vše"
-                    Width="100"
-                    Margin="20,0,0,0"
-                    Click="BtnSmazat_Click"/>
-            <Button Content="Přidat"
                     Width="100"
                     Margin="20,0,0,0"
                     Click="BtnSmazat_Click"/>

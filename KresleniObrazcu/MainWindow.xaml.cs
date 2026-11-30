@@ -7,6 +7,7 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Media.Media3D;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
@@ -33,6 +34,11 @@ namespace KresleniObrazcu
             double x = pozice.X;
             double y = pozice.Y;
 
+
+
+            int width = int.Parse(WidthText.Text);
+            int height = int.Parse(HeightText.Text);
+
             // Výběr typu obrazce
             int typ = cmbObrazec.SelectedIndex;
 
@@ -43,6 +49,8 @@ namespace KresleniObrazcu
             // Nastavení tloušťky čáry
             ComboBoxItem polozkaTloustka =
                 (ComboBoxItem)cmbTloustka.SelectedItem;
+
+            
 
             double tloustka = double.Parse(polozkaTloustka.Content.ToString()!);
 
@@ -76,19 +84,19 @@ namespace KresleniObrazcu
             switch (typ)
             {
                 case 0:
-                    obrazec = new Obdelnik(x, y, tloustka, vypln);
+                    obrazec = new Obdelnik(x, y, tloustka, vypln, width, height);
                     break;
 
                 case 1:
-                    obrazec = new Elipsa(x, y, tloustka, vypln);
+                    obrazec = new Elipsa(x, y, tloustka, vypln, width, height);
                     break;
 
                 case 2:
-                    obrazec = new Trojuhelnik(x, y, tloustka, vypln);
+                    obrazec = new Trojuhelnik(x, y, tloustka, vypln, width, height);
                     break;
 
                 case 3:
-                    obrazec = new Kruh(x, y, tloustka, vypln);
+                    obrazec = new Kruh(x, y, tloustka, vypln, width, height);
                     break;
 
                 default:
@@ -117,6 +125,26 @@ namespace KresleniObrazcu
             platno.Children.Clear();
             obrazce.Clear();
             lstObrazce.Items.Clear();
+        }
+
+        private void cmbObrazec_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(WidthTxt != null)
+            {
+                int typ = cmbObrazec.SelectedIndex;
+
+                if (typ == 3)
+                {
+                    WidthTxt.Content = "Poloměr:";
+                    Height.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    WidthTxt.Content = "Šířka:";
+                    Height.Visibility = Visibility.Visible;
+                }
+            }
+            
         }
     }
 }

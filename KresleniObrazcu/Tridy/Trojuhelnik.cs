@@ -10,7 +10,7 @@ namespace KresleniObrazcu.Tridy
 {
     public class Trojuhelnik : Obrazec
     {
-        public Trojuhelnik(double x, double y, double tloustkaCary, Brush vypln) : base(x, y, tloustkaCary, vypln)
+        public Trojuhelnik(double x, double y, double tloustkaCary, Brush vypln, int sirka, int vyska) : base(x, y, tloustkaCary, vypln, sirka, vyska)
         {
             TloustkaCary = tloustkaCary;
         }
@@ -20,9 +20,9 @@ namespace KresleniObrazcu.Tridy
             {
                 Points = new PointCollection()
                 {
-                    new Point(50, 0),
-                    new Point(0, 80),
-                    new Point(100, 80)
+                    new Point(Sirka/2, 0),
+                    new Point(0, Vyska),
+                    new Point(Sirka, Vyska)
                 },
 
                 Stroke = Brushes.Black,

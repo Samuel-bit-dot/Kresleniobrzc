@@ -9,7 +9,7 @@ namespace KresleniObrazcu.Tridy
 {
     public class Kruh : Obrazec
     {
-        public Kruh(double x, double y, double tloustkaCary, Brush vypln) : base(x, y, tloustkaCary, vypln)
+        public Kruh(double x, double y, double tloustkaCary, Brush vypln, int sirka, int vyska) : base(x, y, tloustkaCary, vypln, sirka, vyska)
         {
 
         }
@@ -18,8 +18,8 @@ namespace KresleniObrazcu.Tridy
         {
             Ellipse kruh = new Ellipse();
 
-            kruh.Width = 100;
-            kruh.Height = 100;
+            kruh.Width = Sirka;
+            kruh.Height = Sirka;
 
             kruh.Stroke = Brushes.Black;
             kruh.StrokeThickness = TloustkaCary;

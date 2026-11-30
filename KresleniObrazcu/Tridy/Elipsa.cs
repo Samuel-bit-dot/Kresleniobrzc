@@ -9,7 +9,7 @@ namespace KresleniObrazcu.Tridy
 {
     public class Elipsa : Obrazec
     {
-        public Elipsa(double x, double y, double tloustkaCary, Brush vypln) : base(x, y, tloustkaCary, vypln)
+        public Elipsa(double x, double y, double tloustkaCary, Brush vypln, int sirka, int vyska) : base(x, y, tloustkaCary, vypln, sirka, vyska)
         {
 
         }
@@ -18,8 +18,8 @@ namespace KresleniObrazcu.Tridy
         {
             Ellipse elipsa = new Ellipse();
 
-            elipsa.Width = 100;
-            elipsa.Height = 80;
+            elipsa.Width = Sirka;
+            elipsa.Height = Vyska;
 
             elipsa.Stroke = Brushes.Black;
             elipsa.StrokeThickness = TloustkaCary;
