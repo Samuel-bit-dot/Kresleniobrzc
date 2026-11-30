@@ -14,6 +14,14 @@ namespace KresleniObrazcu.Tridy
         public double TloustkaCary { get; set; }
         public Brush Vypln { get; set; }
 
+        public Obrazec(double x, double y, double tloustkaCary, Brush vypln) 
+        { 
+            X = x;
+            Y = y;
+            TloustkaCary = tloustkaCary;
+            Vypln = vypln;
+        }
+
         public abstract void Vykresli(Canvas platno);
     }
 }

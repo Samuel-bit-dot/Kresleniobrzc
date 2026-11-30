@@ -9,6 +9,10 @@ namespace KresleniObrazcu.Tridy
 {
     public class Obdelnik : Obrazec
     {
+        public Obdelnik(double x, double y, double tloustkaCary, Brush vypln) : base(x, y, tloustkaCary, vypln)
+        {
+
+        }
         public override void Vykresli(Canvas platno)
         {
             Rectangle obdelnik = new Rectangle();
